@@ -243,12 +243,17 @@ h1, h2, h3, p { margin-top: 0; }
 .contact-overview { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 6vw; }
 .contact-overview-intro h2 { margin: 1.5rem 0; }
 .contact-overview-intro > p:last-child { max-width: 420px; margin: 0; color: var(--muted); line-height: 1.75; }
-.contact-methods { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 1.5vw, 1.5rem); }
-.contact-method { position: relative; display: flex; min-height: 180px; flex-direction: column; justify-content: space-between; padding: 1.5rem; background: var(--mint-pale); transition: background .2s ease, transform .2s ease; }
-.contact-method:hover { transform: translateY(-3px); background: var(--lavender); }
+.contact-methods { display: grid; }
+.contact-method { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.25rem; padding: 1.4rem 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: padding .2s ease, background-color .2s ease; }
+.contact-method:last-child { border-bottom: 0; }
+.contact-method:hover, .contact-method:focus-visible { padding-inline: .9rem; background-color: rgb(201 194 255 / 35%); text-decoration: none; }
+.contact-method-icon { display: grid; place-items: center; width: 3.2rem; height: 3.2rem; border-radius: 50%; color: var(--sarcelle); background: color-mix(in srgb, var(--mint) 20%, var(--mint-pale)); }
+.contact-method-icon svg { width: 1.3rem; height: 1.3rem; }
+.contact-method-text { display: flex; min-width: 0; flex-direction: column; gap: .35rem; }
 .contact-method-label { color: var(--sarcelle); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; }
-.contact-method strong { overflow-wrap: anywhere; font-size: clamp(1rem, 1.7vw, 1.35rem); font-weight: 500; letter-spacing: -.035em; }
-.contact-method-arrow { position: absolute; right: 1rem; bottom: 1rem; color: var(--sarcelle); }
+.contact-method strong { overflow-wrap: anywhere; font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 500; letter-spacing: -.035em; }
+.contact-method-arrow { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; color: var(--sarcelle); background: color-mix(in srgb, var(--mint) 20%, var(--mint-pale)); transition: color .2s ease, background .2s ease, transform .2s ease; }
+.contact-method:hover .contact-method-arrow { color: var(--white); background: var(--sarcelle); transform: translate(2px, -2px); }
 .locations-section { display: grid; grid-template-columns: .8fr 1.2fr; gap: 7vw; padding: clamp(4rem, 8vw, 7rem) var(--space); background: var(--paper); }
 .locations-heading h2 { margin: 1.5rem 0; }
 .locations-heading > p:last-child { max-width: 440px; margin: 0; color: var(--muted); line-height: 1.75; }
@@ -406,8 +411,9 @@ h1, h2, h3, p { margin-top: 0; }
   .team-page-cta h2 { font-size: 3.5rem; }
   .contact-overview { gap: 2rem; }
   .contact-overview h2, .locations-heading h2 { font-size: 2.9rem; }
-  .contact-methods { grid-template-columns: 1fr; }
-  .contact-method { min-height: 132px; }
+  .contact-method { gap: .9rem; padding: 1.1rem 0; }
+  .contact-method-icon { width: 2.6rem; height: 2.6rem; }
+  .contact-method strong { font-size: 1.05rem; }
   .locations-section { gap: 2rem; padding: 4rem 1.25rem; }
   .location-card { grid-template-columns: 28px 1fr auto; gap: .5rem; }
   .location-card h3 { font-size: .98rem; }
