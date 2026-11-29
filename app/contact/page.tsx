@@ -24,6 +24,13 @@ const locations = [
     city: "Saint-Augustin-de-Desmaures (Québec)",
     map: "https://www.google.com/maps/search/?api=1&query=3679%20rue%20de%20l%27H%C3%AAtri%C3%A8re%20local%20120%20Saint-Augustin-de-Desmaures%20QC",
   },
+  {
+    number: "03",
+    name: "Ergo l’Escargot — partenaire",
+    address: "1175, boulevard Guillaume-Couture",
+    city: "Saint-Romuald (Québec)",
+    map: "https://www.google.com/maps/search/?api=1&query=1175%20boulevard%20Guillaume-Couture%20Saint-Romuald%20QC%20G6W%200S2",
+  },
 ];
 
 export default function ContactPage() {

@@ -1,22 +1,28 @@
 "use client";
 
-import type { FormEvent } from "react";
+import { useState, type FormEvent } from "react";
+
+type Status = "idle" | "sending" | "sent" | "error";
 
 export function ContactForm() {
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const fields = new FormData(event.currentTarget);
-    const body = [
-      `Nom : ${fields.get("name") ?? ""}`,
-      `Courriel : ${fields.get("email") ?? ""}`,
-      `Téléphone : ${fields.get("phone") || "Non indiqué"}`,
-      `Préférence de contact : ${fields.get("preference") ?? ""}`,
-      `Service : ${fields.get("service") ?? ""}`,
-      "",
-      `Message : ${fields.get("message") ?? ""}`,
-    ].join("\n");
+  const [status, setStatus] = useState<Status>("idle");
 
-    window.location.href = `mailto:info@cliniquerectoverso.ca?subject=${encodeURIComponent("Demande d’information — Clinique Recto Verso")}&body=${encodeURIComponent(body)}`;
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    setStatus("sending");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      if (!response.ok) throw new Error(String(response.status));
+      form.reset();
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
   }
 
   return (
@@ -47,8 +53,13 @@ export function ContactForm() {
           </select>
         </label>
       </div>
-      <p className="contact-privacy-note">En cliquant sur « Préparer le courriel », votre application de messagerie s’ouvrira. N’y incluez pas de renseignements médicaux.</p>
-      <button className="button button-dark" type="submit">Préparer le courriel <span aria-hidden="true">↗</span></button>
+      <label className="contact-honeypot" aria-hidden="true">Site web<input name="website" tabIndex={-1} autoComplete="off" /></label>
+      <p className="contact-privacy-note">Merci de ne pas inclure de renseignements médicaux dans votre message.</p>
+      <button className="button button-dark" type="submit" disabled={status === "sending"}>{status === "sending" ? "Envoi en cours…" : "Envoyer"} <span aria-hidden="true">↗</span></button>
+      <p className="contact-form-status" role="status" aria-live="polite">
+        {status === "sent" && "Merci! Votre message a bien été envoyé. Nous vous répondrons sous peu."}
+        {status === "error" && <>Le message n’a pas pu être envoyé. Écrivez-nous directement à <a href="mailto:info@cliniquerectoverso.ca">info@cliniquerectoverso.ca</a>.</>}
+      </p>
     </form>
   );
 }

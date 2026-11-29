@@ -22,6 +22,16 @@ Ouvrir ensuite <http://localhost:3000>. Pour préparer une version de production
 - `assets/references/color-guide.pdf` : guide de couleurs fourni
 - `archive/static-prototype/` : première version HTML/CSS conservée comme référence
 
+## Formulaire de contact
+
+Le formulaire de la page Nous joindre envoie les messages via `app/api/contact/route.ts` et l’API de [Resend](https://resend.com). Variables d’environnement à définir (par exemple dans Vercel → Settings → Environment Variables) :
+
+- `RESEND_API_KEY` : clé API Resend
+- `CONTACT_FROM_EMAIL` : expéditeur sur un domaine vérifié dans Resend, p. ex. `Site RectoVerso <site@cliniquerectoverso.ca>`
+- `CONTACT_TO_EMAIL` (facultatif) : destinataire, `info@cliniquerectoverso.ca` par défaut
+
+Sans ces variables, le formulaire affiche un message d’erreur avec l’adresse courriel de la clinique.
+
 ## Identité visuelle
 
 Les couleurs de départ proviennent des fichiers fournis : sarcelle `#00454F`, menthe `#24EDA0`, menthe pâle `#CAFCE0`, lavande `#C9C2FF` et camomille `#FFBA3B`. Les polices Inter Display et les ressources d’origine sont dans `public/assets/`. Les fichiers ZIP d’origine restent dans leur emplacement initial.

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr-CA">
+    <html lang="fr-CA" data-scroll-behavior="smooth">
       <body suppressHydrationWarning>{children}</body>
     </html>
   );

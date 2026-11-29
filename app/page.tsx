@@ -7,7 +7,7 @@ const focusAreas = [
   {
     number: "01",
     title: "Développement",
-    text: "Croissance motrice et coordination des mouvements quotidiens. Soutenir aussi les capacités d’adaptation au quotidien, l’estime de soi, la régulation émotionnelle et les habiletés sociales.",
+    text: "Croissance motrice et coordination des mouvements quotidiens. Renforcer les capacités d’adaptation au quotidien, l’estime de soi, la régulation émotionnelle et les habiletés sociales.",
     examples: ["Retard de développement", "Difficultés motrices", "Troubles de la coordination"],
   },
   {
@@ -32,10 +32,10 @@ const focusAreas = [
 
 const services = [
   { id: "ergotherapie", title: "Ergothérapie", illustration: "/assets/illustrations/Abeille.svg" },
-  { id: "orthophonie", title: "Orthophonie", illustration: "/assets/illustrations/Libellule.svg" },
-  { id: "education-specialisee", title: "Éducation spécialisée", illustration: "/assets/illustrations/Coccinelle.svg" },
-  { id: "psychoeducation", title: "Psychoéducation", illustration: "/assets/illustrations/Escargot.svg" },
-  { id: "groupes", title: "Groupes et activités", illustration: "/assets/illustrations/Chenille.svg" },
+  { id: "orthophonie", title: "Orthophonie", illustration: "/assets/illustrations/Coccinelle.svg" },
+  { id: "education-specialisee", title: "Éducation spécialisée", illustration: "/assets/illustrations/Libellule.svg" },
+  { id: "psychoeducation", title: "Psychoéducation", illustration: "/assets/illustrations/Escargot-contour.svg" },
+  { id: "groupes", title: "Groupes et activités", illustration: "/assets/illustrations/Insecte1.svg" },
 ];
 
 export default function HomePage() {
@@ -65,7 +65,7 @@ export default function HomePage() {
         </section>
 
         <section className="focus-band section-wrap">
-          <div className="section-index" data-reveal>01 <span>—</span> Nos champs d’action</div>
+          <div className="section-index" data-reveal>1 <span>—</span> Nos champs d’action</div>
           <h2 data-reveal>Des petits pas qui<br />font <span>une différence.</span></h2>
           <div className="focus-grid">
             {focusAreas.map((area) => (
@@ -82,14 +82,14 @@ export default function HomePage() {
         </section>
 
         <section className="services-teaser section-wrap" id="services">
-          <div className="section-index" data-reveal>02 <span>—</span> Nos services</div>
+          <div className="section-index" data-reveal>2 <span>—</span> Nos services</div>
           <div className="teaser-row" data-reveal><h2>Un accompagnement<br /><span>qui lui ressemble.</span></h2><p>Des professionnels dévoués, des séances adaptées et plusieurs façons de vous accompagner — en clinique, à domicile, à l’école ou en garderie.</p></div>
           <div className="service-list">{services.map((service, index) => <Link href={`/services#${service.id}`} key={service.title} data-reveal><span className="service-number">{String(index + 1).padStart(2, "0")}</span><strong>{service.title}</strong><Image className="service-illustration" src={service.illustration} alt="" aria-hidden="true" width={68} height={68} unoptimized /><span className="service-arrow" aria-hidden="true">↗</span></Link>)}</div>
         </section>
 
         <section className="team-band" id="approche">
           <div className="team-band-copy">
-            <div className="section-index" data-reveal>03 <span>—</span> Notre approche</div>
+            <div className="section-index" data-reveal>3 <span>—</span> Notre approche</div>
             <div className="team-band-heading" data-reveal><h2>Chaque enfant avance<br /><span>à sa façon.</span></h2></div>
             <div className="team-band-detail" data-reveal>
               <p>Nous soutenons les jeunes dans les défis du quotidien, avec une approche bienveillante et des interventions adaptées à leur réalité.</p>

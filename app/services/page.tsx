@@ -24,7 +24,7 @@ const professionalServices = [
     title: "Orthophonie",
     summary: "Précurseurs de la communication, développement du langage oral et compréhension en lecture et en écriture.",
     examples: "Retard de langage oral et de la communication, trouble du développement du langage, trouble des sons et de la parole, dyspraxie, dyslexie et dysorthographie, etc.",
-    illustration: "/assets/illustrations/Libellule.svg",
+    illustration: "/assets/illustrations/Coccinelle.svg",
   },
   {
     id: "education-specialisee",
@@ -32,7 +32,7 @@ const professionalServices = [
     title: "Éducation spécialisée",
     summary: "Développement global et langagier, comportement et coaching familial.",
     examples: "Accompagnement individualisé et application de plans d’intervention, observations, évaluation des besoins, formations et soutien dans les différents milieux de vie, etc.",
-    illustration: "/assets/illustrations/Coccinelle.svg",
+    illustration: "/assets/illustrations/Libellule.svg",
   },
   {
     id: "psychoeducation",
@@ -45,8 +45,8 @@ const professionalServices = [
 ];
 
 const groupPrograms = [
-  { title: "Camp d’été spécialisé", text: "Chaque été, nous offrons un camp spécialisé de stimulation intensive en ergothérapie. Ce service de réadaptation permet aux enfants nécessitant des interventions de poursuivre leur progression durant la période estivale." },
-  { title: "Groupe d’apprentissage du vélo à deux roues", text: "Chaque été, nous offrons des groupes d’apprentissage du vélo pour les enfants. D’une durée de 90 minutes, ces séances permettent aux jeunes, accompagnés d’un parent, d’apprendre aux côtés d’autres enfants avec le soutien et les conseils de nos professionnels." },
+  { title: "Camp d’été spécialisé", text: "Camp de stimulation intensive en ergothérapie, offert chaque été. Service de réadaptation permettant aux enfants nécessitant des interventions de poursuivre leur progression durant la période estivale." },
+  { title: "Groupe d’apprentissage du vélo à deux roues", text: "Séances de groupe de 90 minutes, offertes chaque été, permettant aux jeunes, accompagnés d’un parent, d’apprendre le vélo aux côtés d’autres enfants, avec le soutien et les conseils de nos professionnels." },
   { title: "Groupe d’écriture RectoCalli", text: "Intervention en ergothérapie, sous forme de groupe, offerte sur 8 semaines, permettant aux enfants de 1re et 2e année qui présentent des difficultés dans l’apprentissage de l’écriture de développer leurs compétences graphiques. Un plan d’intervention en ergo est nécessaire ou une première rencontre d’évaluation sera demandée afin de s’assurer que cette offre de service réponde à ses besoins." },
   { title: "Formation sur mesure en ergothérapie", titleContinuation: "pour les équipes scolaires et les centres de la petite enfance", text: "Des formations en ergothérapie conçues sur mesure selon les besoins et la réalité des équipes scolaires et des centres de la petite enfance, pour soutenir leurs interventions et l’accompagnement des enfants dans leurs milieux de vie." },
 ];
