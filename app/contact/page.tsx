@@ -39,8 +39,8 @@ export default function ContactPage() {
       <PageHero
         title="Nous joindre"
         introduction="Une question sur nos services ou sur la première étape? Notre équipe est là pour vous répondre."
-        image="/assets/photos/therapy-session-coaching.webp"
-        imageAlt="Une intervenante accompagne une enfant lors d’une activité à la clinique"
+        image="/assets/photos/writing-table-session.jpg"
+        imageAlt="Une intervenante et une jeune écrivent ensemble à une table"
         eyebrow="On est là pour vous"
       />
       <main className="inner-page contact-page">

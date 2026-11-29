@@ -47,8 +47,8 @@ export default function HomePage() {
         <section className="hero" aria-labelledby="hero-title">
           <figure className="hero-image">
             <Image
-              src="/assets/photos/homepage-hero-clear.jpg"
-              alt="Une intervenante et des enfants participent à une activité ensemble"
+              src="/assets/photos/therapy-session-writing.webp"
+              alt="Une intervenante accompagne un enfant dans une activité d’apprentissage"
               fill
               priority
               sizes="100vw"

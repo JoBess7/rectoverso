@@ -57,8 +57,8 @@ export default function ServicesPage() {
       <PageHero
         title="Nos services"
         introduction="Des thérapeutes dévoués qui prennent le temps. Des séances adaptées au rythme de votre enfant. Un accompagnement qui fait la différence."
-        image="/assets/photos/therapy-session-writing.webp"
-        imageAlt="Une intervenante accompagne un enfant dans une activité d’apprentissage"
+        image="/assets/photos/sensory-floor-session.jpg"
+        imageAlt="Une intervenante et une enfant explorent un bac sensoriel assises au sol"
         eyebrow="Grandir, bouger, s’épanouir"
       />
       <main className="inner-page">
