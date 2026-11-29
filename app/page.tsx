@@ -47,12 +47,12 @@ export default function HomePage() {
         <section className="hero" aria-labelledby="hero-title">
           <figure className="hero-image">
             <Image
-              src="/assets/photos/therapy-session-writing.webp"
-              alt="Une intervenante accompagne un enfant dans une activité d’apprentissage"
+              src="/assets/photos/sensory-floor-session.jpg"
+              alt="Une intervenante et une enfant explorent un bac sensoriel assises au sol"
               fill
               priority
               sizes="100vw"
-              style={{ objectFit: "cover" }}
+              style={{ objectFit: "cover", objectPosition: "center 58%" }}
             />
             <h1 className="hero-wordmark" id="hero-title">RectoVerso</h1>
           </figure>

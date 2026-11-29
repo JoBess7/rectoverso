@@ -7,12 +7,13 @@ type PageHeroProps = {
   image: string;
   imageAlt: string;
   eyebrow?: string;
+  imagePosition?: string;
 };
 
-export function PageHero({ title, introduction, image, imageAlt, eyebrow = "Clinique Recto Verso" }: PageHeroProps) {
+export function PageHero({ title, introduction, image, imageAlt, eyebrow = "Clinique Recto Verso", imagePosition }: PageHeroProps) {
   return (
     <section className="page-hero" aria-labelledby="page-title">
-      <Image className="page-hero-image" src={image} alt={imageAlt} fill priority sizes="100vw" />
+      <Image className="page-hero-image" src={image} alt={imageAlt} fill priority sizes="100vw" style={imagePosition ? { objectPosition: imagePosition } : undefined} />
       <div className="page-hero-shade" aria-hidden="true" />
       <SiteHeader />
       <div className="page-hero-copy">

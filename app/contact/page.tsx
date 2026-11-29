@@ -41,6 +41,7 @@ export default function ContactPage() {
         introduction="Une question sur nos services ou sur la première étape? Notre équipe est là pour vous répondre."
         image="/assets/photos/writing-table-session.jpg"
         imageAlt="Une intervenante et une jeune écrivent ensemble à une table"
+        imagePosition="center 40%"
         eyebrow="On est là pour vous"
       />
       <main className="inner-page contact-page">
