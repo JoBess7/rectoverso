@@ -1,114 +1,110 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import type { CSSProperties } from "react";
+import { clinic, groups, services, settings } from "@/lib/clinic";
+import { Arrow, BookingButton, Cta, PageTop, Titre, portrait } from "../ui";
 import Link from "next/link";
-import { PageHero } from "../components/page-hero";
-import { SiteFooter } from "../components/site-footer";
 
-export const metadata: Metadata = {
-  title: "Nos services | Clinique Recto Verso",
-  description: "Ergothérapie, orthophonie, éducation spécialisée et psychoéducation pour les jeunes de 0 à 18 ans, dans la région de Québec.",
+export const metadata: Metadata = { title: "Nos services | Clinique Recto Verso" };
+
+const extra: Record<string, { photo: string; pos: string; alt: string; ins: string; people: string[]; avec: string; style: string }> = {
+  ergotherapie: {
+    photo: "ecriture2", pos: "62% 40%", alt: "Une intervenante et une jeune écrivent à une table", ins: "abeille",
+    people: ["Laurie Thibeault", "Justine Bessette", "Magaly Desrochers", "Félix Lemelin", "Sophie Mercier"],
+    avec: "Avec Laurie, Justine, Magaly, Félix ou Sophie, ergothérapeutes.", style: "--fc:var(--lavender)",
+  },
+  orthophonie: {
+    photo: "langage", pos: "34% 30%", alt: "Une intervenante montre des cartes à une enfant", ins: "coccinelle",
+    people: ["Stéphanie Thibodeau", "Béatrice Senneville"], avec: "Avec Stéphanie ou Béatrice, orthophonistes.",
+    style: "--fc:var(--mint-pale)",
+  },
+  "education-specialisee": {
+    photo: "comportement", pos: "50% 40%", alt: "Une intervenante et une jeune à une table", ins: "libellule",
+    people: ["Marie-Eve Dessureault", "Julie Genest"], avec: "Avec Marie-Eve ou Julie, éducatrices spécialisées.",
+    style: "--fc:var(--camomile-pale)",
+  },
+  psychoeducation: {
+    photo: "ecriture", pos: "58% 45%", alt: "Une intervenante et une jeune pendant une séance", ins: "escargot",
+    people: ["Jade Sheehy"], avec: "Avec Jade, psychoéducatrice.",
+    style: "--fc:var(--ink);--ft:var(--mint-pale);--pl:#cafce040",
+  },
 };
 
-const professionalServices = [
-  {
-    id: "ergotherapie",
-    number: "01",
-    title: "Ergothérapie",
-    summary: "Développement moteur, sensoriel et de l’autonomie dans les activités quotidiennes.",
-    examples: "Préalable scolaire, écriture, organisation, retard de développement, trouble de la coordination (TDC), trouble du spectre de l’autisme (TSA), alimentation, etc.",
-    illustration: "/assets/illustrations/Abeille.svg",
-  },
-  {
-    id: "orthophonie",
-    number: "02",
-    title: "Orthophonie",
-    summary: "Précurseurs de la communication, développement du langage oral et compréhension en lecture et en écriture.",
-    examples: "Retard de langage oral et de la communication, trouble du développement du langage, trouble des sons et de la parole, dyspraxie, dyslexie et dysorthographie, etc.",
-    illustration: "/assets/illustrations/Coccinelle.svg",
-  },
-  {
-    id: "education-specialisee",
-    number: "03",
-    title: "Éducation spécialisée",
-    summary: "Développement global et langagier, comportement et coaching familial.",
-    examples: "Accompagnement individualisé et application de plans d’intervention, observations, évaluation des besoins, formations et soutien dans les différents milieux de vie, etc.",
-    illustration: "/assets/illustrations/Libellule.svg",
-  },
-  {
-    id: "psychoeducation",
-    number: "04",
-    title: "Psychoéducation",
-    summary: "Évaluer le fonctionnement adaptatif et développer les capacités d’adaptation de l’enfant pour soutenir son bien-être.",
-    examples: "Capacités d’adaptation et équilibre entre les besoins de l’enfant et les exigences de son environnement.",
-    illustration: "/assets/illustrations/Escargot.svg",
-  },
-];
+const vars = (s: string) => Object.fromEntries(s.split(";").map((d) => d.split(":"))) as CSSProperties;
 
-const groupPrograms = [
-  { title: "Camp d’été spécialisé", text: "Camp de stimulation intensive en ergothérapie, offert chaque été. Service de réadaptation permettant aux enfants nécessitant des interventions de poursuivre leur progression durant la période estivale." },
-  { title: "Groupe d’apprentissage du vélo à deux roues", text: "Séances de groupe de 90 minutes, offertes chaque été, permettant aux jeunes, accompagnés d’un parent, d’apprendre le vélo aux côtés d’autres enfants, avec le soutien et les conseils de nos professionnels." },
-  { title: "Groupe d’écriture RectoCalli", text: "Intervention en ergothérapie, sous forme de groupe, offerte sur 8 semaines, permettant aux enfants de 1re et 2e année qui présentent des difficultés dans l’apprentissage de l’écriture de développer leurs compétences graphiques. Un plan d’intervention en ergo est nécessaire ou une première rencontre d’évaluation sera demandée afin de s’assurer que cette offre de service réponde à ses besoins." },
-  { title: "Formation sur mesure en ergothérapie", titleContinuation: "pour les équipes scolaires et les centres de la petite enfance", text: "Des formations en ergothérapie conçues sur mesure selon les besoins et la réalité des équipes scolaires et des centres de la petite enfance, pour soutenir leurs interventions et l’accompagnement des enfants dans leurs milieux de vie." },
-];
-
-export default function ServicesPage() {
+export default function Page() {
   return (
     <>
-      <PageHero
-        title="Nos services"
-        introduction="Des thérapeutes dévoués qui prennent le temps. Des séances adaptées au rythme de votre enfant. Un accompagnement qui fait la différence."
-        image="/assets/photos/therapy-session-writing.webp"
-        imageAlt="Une intervenante accompagne un enfant dans une activité d’apprentissage"
-        eyebrow="Grandir, bouger, s’épanouir"
-      />
-      <main className="inner-page">
-        <section className="page-section professional-section">
-          <div className="page-section-heading">
-            <p className="section-index">Services professionnels</p>
-            <h2>Un soutien adapté<br /><span>à son quotidien.</span></h2>
-          </div>
-          <div className="professional-grid">
-            {professionalServices.map((service) => (
-              <article className="professional-card" id={service.id} key={service.id}>
-                <div className="professional-card-top"><span>{service.number}</span><Image src={service.illustration} alt="" aria-hidden="true" width={58} height={58} unoptimized /></div>
-                <h3>{service.title}</h3>
-                <p className="professional-summary">{service.summary}</p>
-                {service.examples && <p className="professional-examples"><strong>Exemples de besoins</strong><br />{service.examples}</p>}
-              </article>
-            ))}
-          </div>
-        </section>
+      <PageTop kicker="Services" a="Un soutien adapté" b="à son quotidien.">
+        <p>
+          Des thérapeutes dévoués qui prennent le temps. Des séances adaptées au rythme de votre enfant. Un accompagnement
+          qui fait la différence.
+        </p>
+      </PageTop>
 
-        <section className="groups-section" id="groupes">
-          <div className="groups-intro">
-            <p className="section-index">Pour apprendre ensemble</p>
-            <h2>Des groupes<br /><span>qui font grandir.</span></h2>
-            <p>Des activités en petit groupe pour apprendre, pratiquer et progresser dans un environnement encourageant.</p>
-            <Link className="text-link" href="/contact">Nous poser une question <span aria-hidden="true">↗</span></Link>
-          </div>
-          <div className="group-list">
-            {groupPrograms.map((program, index) => (
-              <article className="group-row" key={program.title}>
-                <span className="group-number">{String(index + 1).padStart(2, "0")}</span>
-                <div><h3>{program.title}{"titleContinuation" in program && <><br />{program.titleContinuation}</>}</h3>{program.text && <p>{program.text}</p>}</div>
+      <section className="sec sans-haut" aria-label="Services professionnels">
+        <div className="s-liste">
+          {services.map((svc, i) => {
+            const x = extra[svc.id];
+            const dark = svc.id === "psychoeducation";
+            return (
+              <article key={svc.id} id={svc.id} className={`s-carte${dark ? " sombre" : ""}`} style={vars(x.style)}>
+                <span className="ph" role="img" aria-label={x.alt} style={{ backgroundImage: `var(--ph-${x.photo})`, backgroundPosition: x.pos }} />
+                <div className="s-corps">
+                  <span className="ins" style={{ "--i": `var(--in-${x.ins})` } as CSSProperties} />
+                  <span className="s-num">{String(i + 1).padStart(2, "0")} · {svc.short}</span>
+                  <h2>{svc.title}</h2>
+                  <p>{svc.summary}</p>
+                  <p className="s-ex"><b>Exemples de besoins</b>{svc.examples}</p>
+                  <div className="s-equipe">
+                    <div className="f-vis">
+                      {x.people.map((p) => <span key={p} style={{ backgroundImage: portrait(p) }} />)}
+                    </div>
+                    <span>{x.avec}</span>
+                  </div>
+                  <div className="s-bas">
+                    <BookingButton />
+                    <Link className="fleche" href={`/equipe#${svc.id}`}>Voir l’équipe <Arrow /></Link>
+                  </div>
+                </div>
               </article>
-            ))}
-          </div>
-        </section>
+            );
+          })}
+        </div>
+      </section>
 
-        <section className="service-delivery page-section">
-          <div className="delivery-image-wrap">
-            <Image src="/assets/photos/therapy-session-coaching.webp" alt="Une intervenante échange avec une enfant autour d’une activité" fill sizes="(max-width: 800px) 100vw, 48vw" />
+      <section className="sec l2" id="groupes" aria-labelledby="t-groupes">
+        <div className="l2-haut">
+          <Titre id="t-groupes" a="Des groupes" b="pour progresser à plusieurs." />
+          <p className="texte">
+            Des activités en petit groupe pour apprendre, pratiquer et progresser dans un environnement encourageant.
+          </p>
+        </div>
+        <ol className="g-grille">
+          {groups.map((g) => (
+            <li key={g.title}>
+              <h3>{g.title}</h3>
+              <p>{g.detail}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="sec" aria-labelledby="t-milieux">
+        <div className="m-bloc">
+          <span className="ph" role="img" aria-label="Une enfant et une intervenante, les mains dans un bac de riz" style={{ backgroundImage: "var(--ph-sensoriel)" }} />
+          <div>
+            <Titre id="t-milieux" a="En clinique," b="mais pas seulement." />
+            <p className="texte">
+              Les services sont offerts en clinique, à domicile, en garderie ou à l’école dans la {clinic.region}. Les
+              interventions dans les milieux de vie sont faites avec l’autorisation préalable des personnes concernées.
+            </p>
+            <ul className="puces">{settings.map((s) => <li key={s}>{s}</li>)}</ul>
+            <Link className="fleche" href="/contact">Poser une question <Arrow /></Link>
           </div>
-          <div className="delivery-copy">
-            <p className="section-index">Dans ses milieux de vie</p>
-            <h2>À la clinique,<br /><span>et là où il grandit.</span></h2>
-            <p>Les services sont offerts en clinique, à domicile, en garderie ou à l’école dans la grande région de Québec. Les interventions dans les milieux de vie sont faites avec l’autorisation préalable des personnes concernées.</p>
-            <Link className="button button-dark" href="/contact">Nous joindre <span aria-hidden="true">↗</span></Link>
-          </div>
-        </section>
-      </main>
-      <SiteFooter />
+        </div>
+      </section>
+
+      <Cta a="Une question sur" b="la bonne discipline ?" />
     </>
   );
 }
