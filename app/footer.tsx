@@ -35,6 +35,7 @@ export function Pied() {
       </div>
       <p className="pied-bas">
         <span>© {new Date().getFullYear()} {clinic.name}</span>
+        <Link href="/confidentialite">Politique de confidentialité</Link>
         <span>Enfants de {clinic.audience}, {clinic.region}</span>
       </p>
     </footer>

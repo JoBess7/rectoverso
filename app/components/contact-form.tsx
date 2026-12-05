@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { services } from "@/lib/clinic";
 import { Arrow } from "../ui";
@@ -47,7 +48,10 @@ export function ContactForm() {
         </select>
       </label>
       <label className="contact-honeypot" aria-hidden="true">Site web<input name="website" tabIndex={-1} autoComplete="off" /></label>
-      <p className="c-note">Merci de ne pas inclure de renseignements médicaux dans votre message.</p>
+      <p className="c-note">
+        Merci de ne pas inclure de renseignements médicaux dans votre message.{" "}
+        <Link href="/confidentialite">Politique de confidentialité</Link>
+      </p>
       <button className="btn" type="submit" disabled={status === "sending"}>
         {status === "sending" ? "Envoi en cours…" : "Envoyer"} <Arrow />
       </button>
