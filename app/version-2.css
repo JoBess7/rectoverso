@@ -259,7 +259,7 @@
 .rv3 .hero-actions .hero-disciplines{background:var(--lavender)}
 .rv3 .hero-actions .hero-disciplines:hover{background:var(--lavender-deep)}
 .rv3 .hero-insectes{position:absolute;right:var(--space);top:clamp(2rem,6vw,5rem);display:flex;align-items:flex-start;gap:clamp(.5rem,1.4vw,1.25rem);pointer-events:none}
-.rv3 .hero-abeille{width:clamp(5rem,13vw,11rem);transform:rotate(14deg)}
+.rv3 .hero-abeille{--i:url(/assets/hero-bee.svg);width:clamp(5rem,13vw,11rem);transform:rotate(14deg)}
 .rv3 .hero-coccinelle{width:clamp(3.25rem,6vw,5.5rem);transform:rotate(-14deg)}
 
 /* Recto-verso tiles */

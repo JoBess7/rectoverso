@@ -94,7 +94,7 @@ export default function Page() {
         </div>
         <div className="hero-insectes" aria-hidden="true">
           <span className="ins hero-coccinelle" style={insecte("coccinelle")} />
-          <span className="ins hero-abeille" style={insecte("abeille")} />
+          <span className="ins hero-abeille" />
         </div>
       </section>
 
