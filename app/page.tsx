@@ -13,10 +13,21 @@ const ERGO_DESC = "Développement moteur, sensoriel et de l’autonomie au quoti
 
 const tuiles: Tuile[] = [
   {
+    obs: "Difficultés d’adaptation", svc: "psychoeducation", title: "Psychoéducation", ins: "escargot", ton: "encre",
+    desc: "Développer les capacités d’adaptation de l’enfant pour soutenir son bien-être.",
+    people: ["Jade Sheehy"], avec: "Jade",
+    photo: "ecriture", pos: "58% 45%", alt: "Une intervenante et une jeune pendant une séance",
+  },
+  {
     obs: "Retard de langage", svc: "orthophonie", title: "Orthophonie", ins: "coccinelle", ton: "menthe",
     desc: "Communication, langage oral, lecture et écriture.",
     people: ["Stéphanie Thibodeau", "Béatrice Senneville"], avec: "Stéphanie ou Béatrice",
     photo: "langage", pos: "34% 30%", alt: "Une intervenante montre des cartes à une enfant",
+  },
+  {
+    obs: "Troubles sensoriels", svc: "ergotherapie", title: "Ergothérapie", ins: "abeille", ton: "camomille",
+    desc: ERGO_DESC, aussi: "le camp d’été spécialisé.", people: ERGOS, avec: ERGO_AVEC,
+    photo: "sensoriel", pos: "40% 50%", alt: "Une enfant et une intervenante, les mains dans un bac de riz",
   },
   {
     obs: "Difficultés à l’écriture", svc: "ergotherapie", title: "Ergothérapie", ins: "abeille", ton: "lavande",
@@ -29,21 +40,10 @@ const tuiles: Tuile[] = [
     photo: "coordination", pos: "56% 50%", alt: "Une ergothérapeute assise au sol avec une enfant",
   },
   {
-    obs: "Troubles sensoriels", svc: "ergotherapie", title: "Ergothérapie", ins: "abeille", ton: "camomille",
-    desc: ERGO_DESC, aussi: "le camp d’été spécialisé.", people: ERGOS, avec: ERGO_AVEC,
-    photo: "sensoriel", pos: "40% 50%", alt: "Une enfant et une intervenante, les mains dans un bac de riz",
-  },
-  {
     obs: "Défis de comportement", svc: "education-specialisee", title: "Éducation spécialisée", ins: "libellule", ton: "menthe",
     desc: "Développement global, comportement et coaching familial.",
     people: ["Marie-Eve Dessureault", "Julie Genest"], avec: "Marie-Eve ou Julie",
     photo: "comportement", pos: "50% 40%", alt: "Une intervenante et une jeune à une table",
-  },
-  {
-    obs: "Difficultés d’adaptation", svc: "psychoeducation", title: "Psychoéducation", ins: "escargot", ton: "encre",
-    desc: "Développer les capacités d’adaptation de l’enfant pour soutenir son bien-être.",
-    people: ["Jade Sheehy"], avec: "Jade",
-    photo: "ecriture", pos: "58% 45%", alt: "Une intervenante et une jeune pendant une séance",
   },
 ];
 
@@ -88,11 +88,14 @@ export default function Page() {
             réunis sous un même toit pour accompagner votre enfant, à son rythme.
           </p>
           <div className="hero-actions">
-            <Link className="btn" href="/services">Nos quatre disciplines <Arrow /></Link>
+            <Link className="btn hero-disciplines" href="/services">Nos quatre disciplines <Arrow /></Link>
             <a className="fleche" href={clinic.phoneHref}>{clinic.phone} <Arrow /></a>
           </div>
         </div>
-        <span className="ins hero-ins" style={insecte("abeille")} aria-hidden="true" />
+        <div className="hero-insectes" aria-hidden="true">
+          <span className="ins hero-coccinelle" style={insecte("coccinelle")} />
+          <span className="ins hero-abeille" style={insecte("abeille")} />
+        </div>
       </section>
 
       <section className="sec obs" aria-labelledby="t-obs">
