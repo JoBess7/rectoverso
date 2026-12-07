@@ -21,7 +21,7 @@ export const policySections = [
     "title": "Conservation des renseignements",
     "paragraphs": [
       "Les renseignements personnels sont conservés par l’intervenant professionnel lors de la prestation d’un épisode de service. À la clôture de l’épisode de service, les renseignements personnels sont migrés vers le lieu d’archivage de l’entreprise. L’ensemble des renseignements personnels seront conservés pour une durée de cinq ans, excluant l’année civile en cours.",
-      "En tout temps, les renseignements personnels sont conservés sous verrous, et ne peuvent être accessibles par qui conque ne faisant pas parti des membres du personnel de l’entreprise."
+      "En tout temps, les renseignements personnels sont conservés de manière sécurisée, et ne peuvent être accessibles par qui conque ne faisant pas parti des membres du personnel de l’entreprise."
     ]
   },
   {

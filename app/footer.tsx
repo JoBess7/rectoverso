@@ -30,7 +30,7 @@ export function Pied() {
         </div>
         <div>
           <h2>Clinique</h2>
-          <p>{locations[0].address}<br />{locations[0].city} (Québec)</p>
+          <p>{locations[0].address}<br />{locations[0].city} (Québec) {locations[0].postal}</p>
         </div>
       </div>
       <p className="pied-bas">

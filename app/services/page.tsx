@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Nos services | Clinique Recto Verso"
 
 const extra: Record<string, { photo: string; pos: string; alt: string; ins: string; people: string[]; avec: string; style: string }> = {
   ergotherapie: {
-    photo: "ecriture2", pos: "62% 40%", alt: "Une intervenante et une jeune écrivent à une table", ins: "abeille",
+    photo: "coordination", pos: "56% 50%", alt: "Une ergothérapeute assise au sol avec une enfant", ins: "abeille",
     people: ["Laurie Thibeault", "Justine Bessette", "Magaly Desrochers", "Félix Lemelin", "Sophie Mercier"],
     avec: "Avec Laurie, Justine, Magaly, Félix ou Sophie, ergothérapeutes.", style: "--fc:var(--lavender)",
   },
@@ -23,7 +23,7 @@ const extra: Record<string, { photo: string; pos: string; alt: string; ins: stri
     style: "--fc:var(--camomile-pale)",
   },
   psychoeducation: {
-    photo: "ecriture", pos: "58% 45%", alt: "Une intervenante et une jeune pendant une séance", ins: "escargot",
+    photo: "sensoriel", pos: "40% 50%", alt: "Une enfant et une intervenante, les mains dans un bac de riz", ins: "escargot",
     people: ["Jade Sheehy"], avec: "Avec Jade, psychoéducatrice.",
     style: "--fc:var(--ink);--ft:var(--mint-pale);--pl:#cafce040",
   },
@@ -91,7 +91,7 @@ export default function Page() {
 
       <section className="sec" aria-labelledby="t-milieux">
         <div className="m-bloc">
-          <span className="ph" role="img" aria-label="Une enfant et une intervenante, les mains dans un bac de riz" style={{ backgroundImage: "var(--ph-sensoriel)" }} />
+          <span className="ph" role="img" aria-label="Une intervenante et une jeune écrivent à une table" style={{ backgroundImage: "var(--ph-ecriture2)", backgroundPosition: "62% 40%" }} />
           <div>
             <Titre id="t-milieux" a="En clinique," b="mais pas seulement." />
             <p className="texte">

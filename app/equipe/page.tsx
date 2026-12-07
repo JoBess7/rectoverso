@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Notre équipe | Clinique Recto Verso
 
 const groupes = [
   { id: "coordination", a: "Coordination et direction", b: "", test: (r: string) => /coordonnatrice|propriétaire/i.test(r) },
-  { id: "ergotherapie", a: "Ergothérapie", b: "", test: (r: string) => /^ergothérapeute$/i.test(r) },
+  { id: "ergotherapie", a: "Ergothérapie", b: "", test: (r: string) => /ergothérapeute/i.test(r) },
   { id: "orthophonie", a: "Orthophonie", b: "", test: (r: string) => /orthophoniste/i.test(r) },
   { id: "education-specialisee", a: "Éducation spécialisée", b: "", test: (r: string) => /^éducatrice/i.test(r) },
   { id: "psychoeducation", a: "Psychoéducation", b: "", test: (r: string) => /psychoéducat/i.test(r) },

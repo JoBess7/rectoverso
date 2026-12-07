@@ -51,7 +51,7 @@ export default function Page() {
             <li key={l.name}>
               <a className="lieu" href={l.map} target="_blank" rel="noreferrer">
                 <h3>{l.name}{l.partner && <i>partenaire</i>}</h3>
-                <p>{l.address}<br />{l.city} (Québec)</p>
+                <p>{l.address}<br />{l.city} (Québec){"postal" in l ? ` ${l.postal}` : ""}</p>
                 <span className="lieu-bas">Carte <span className="lieu-rond"><Arrow /></span></span>
               </a>
             </li>

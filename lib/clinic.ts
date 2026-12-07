@@ -76,6 +76,7 @@ export const locations = [
     partner: false,
     address: "1170, boulevard Lebourgneuf, local 208",
     city: "Québec",
+    postal: "G2K 2E3",
     map: "https://www.google.com/maps/search/?api=1&query=1170%20boulevard%20Lebourgneuf%20local%20208%20Qu%C3%A9bec%20QC",
   },
   {

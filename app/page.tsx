@@ -133,7 +133,7 @@ export default function Page() {
         <div className="eq-haut">
           <div>
             <Kick n="03">Rencontrer</Kick>
-            <Titre id="t-eq" a="Des visages," b="avant les diagnostics." />
+            <Titre id="t-eq" a="Des visages," b="avant votre prise en charge." />
           </div>
           <div className="eq-compte">
             <b>{people.length}</b>
